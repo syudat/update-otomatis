@@ -24,6 +24,9 @@ class MainActivity : AppCompatActivity() {
         binding.tombolManajemen.setOnClickListener {
             startActivity(Intent(this, DaftarAplikasiActivity::class.java))
         }
+        binding.tombolPasangUpdate.setOnClickListener {
+            startActivity(Intent(this, PasangUpdateActivity::class.java))
+        }
         binding.tombolGantiToken.setOnClickListener {
             startActivity(Intent(this, TokenActivity::class.java))
         }
