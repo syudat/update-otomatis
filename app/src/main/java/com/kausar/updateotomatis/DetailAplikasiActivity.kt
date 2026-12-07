@@ -55,6 +55,7 @@ class DetailAplikasiActivity : AppCompatActivity() {
         }
         binding.tombolKembali.setOnClickListener { finish() }
         muatVersiSaatIni()
+        tampilkanJenis()
     }
 
     override fun onActivityResult(kodeMinta: Int, kodeHasil: Int, data: Intent?) {
@@ -133,6 +134,7 @@ class DetailAplikasiActivity : AppCompatActivity() {
                 runOnUiThread { binding.teksVersi.text = getString(R.string.token_salah) }
             } catch (e: GalatJaringan) {
                 runOnUiThread { binding.teksVersi.text = getString(R.string.tidak_ada_internet) }
+            } catch (e: Throwable) {
             }
         }.start()
     }
@@ -159,6 +161,7 @@ class DetailAplikasiActivity : AppCompatActivity() {
                 runOnUiThread {
                     binding.teksApk.text = getString(R.string.apk_terpilih_detail, namaBerkas, namaVersiApk)
                     binding.tombolKirim.isEnabled = true
+                    tampilkanJenis()
                 }
             } catch (e: Exception) {
                 runOnUiThread { binding.teksStatus.text = getString(R.string.apk_gagal_dibaca) }
@@ -177,25 +180,72 @@ class DetailAplikasiActivity : AppCompatActivity() {
         }
     }
 
+    private fun tampilkanJenis() {
+        val adaApk = apkTerpilih != null && apkTerpilih!!.exists()
+        binding.teksJenis.text = if (adaApk) getString(R.string.jenis_pembaruan) else getString(R.string.jenis_siaran)
+    }
+
     private fun kirimPembaruan() {
         val a = aplikasi ?: return
+        if (sedangMengirim) return
         val berkas = apkTerpilih
-        if (berkas == null || !berkas.exists()) {
-            binding.teksStatus.text = getString(R.string.pilih_apk_dulu)
+        val adaApk = berkas != null && berkas.exists()
+        if (adaApk && berkas.length() > 50L * 1024L * 1024L) {
+            binding.teksStatus.text = getString(R.string.apk_terlalu_besar)
             return
         }
-        if (sedangMengirim) return
         sedangMengirim = true
         val pesan = binding.editPesan.text.toString()
-        a.judulDialog = binding.editJudulDialog.text.toString().trim().ifEmpty { "Pembaruan Tersedia" }
-        a.tombolBatal = binding.editTombolBatal.text.toString().trim().ifEmpty { "Nanti" }
-        a.tombolPasang = binding.editTombolPasang.text.toString().trim().ifEmpty { "Perbarui" }
         a.pesanTerakhir = pesan
         simpanAplikasi()
         binding.tombolKirim.isEnabled = false
         binding.areaProses.visibility = View.VISIBLE
         aturKemajuan(0)
         val token = PenyimpananAplikasi.token(this)
+        if (!adaApk) {
+            kirimSiaran(a, pesan, token)
+            return
+        }
+        a.judulDialog = binding.editJudulDialog.text.toString().trim().ifEmpty { "Pembaruan Tersedia" }
+        a.tombolBatal = binding.editTombolBatal.text.toString().trim().ifEmpty { "Nanti" }
+        a.tombolPasang = binding.editTombolPasang.text.toString().trim().ifEmpty { "Perbarui" }
+        simpanAplikasi()
+        kirimApk(a, berkas, pesan, token)
+    }
+
+    private fun kirimSiaran(a: AplikasiTerkelola, pesan: String, token: String) {
+        Thread {
+            try {
+                val bagianFile = a.repoFile.split("/")
+                if (bagianFile.size < 2) {
+                    gagal(getString(R.string.repo_tidak_valid))
+                    return@Thread
+                }
+                val siaranLama = GithubApi.bacaBerkas(bagianFile[0], bagianFile[1], "siaran.txt", token)
+                val ok = GithubApi.tulisBerkas(bagianFile[0], bagianFile[1], "siaran.txt", pesan, token, siaranLama?.sha)
+                if (!ok) {
+                    gagal(getString(R.string.unggah_gagal))
+                    return@Thread
+                }
+                runOnUiThread {
+                    if (isFinishing || isDestroyed) return@runOnUiThread
+                    sedangMengirim = false
+                    binding.areaProses.visibility = View.GONE
+                    binding.teksStatus.text = getString(R.string.siaran_terkirim)
+                    binding.tombolKirim.isEnabled = true
+                    tampilkanJenis()
+                }
+            } catch (e: GalatToken) {
+                gagal(getString(R.string.token_salah))
+            } catch (e: GalatJaringan) {
+                gagal(getString(R.string.tidak_ada_internet))
+            } catch (e: Throwable) {
+                gagal(getString(R.string.unggah_gagal))
+            }
+        }.start()
+    }
+
+    private fun kirimApk(a: AplikasiTerkelola, berkas: File, pesan: String, token: String) {
         Thread {
             try {
                 val bagianFile = a.repoFile.split("/")
@@ -216,8 +266,7 @@ class DetailAplikasiActivity : AppCompatActivity() {
                 val dasarNama = a.nama.lowercase().replace("[^a-z0-9]+".toRegex(), "-").trim('-')
                 val namaApk = "$dasarNama-v$namaVersi.apk"
                 val dataApk = berkas.readBytes()
-                val apkLama = GithubApi.bacaBerkas(pemilikAplikasi, namaAplikasiRepo, namaApk, token)
-                val okApk = GithubApi.tulisBerkasBiner(pemilikAplikasi, namaAplikasiRepo, namaApk, dataApk, token, apkLama?.sha) { persen ->
+                val okApk = GithubApi.tulisBerkasBiner(pemilikAplikasi, namaAplikasiRepo, namaApk, dataApk, token, null) { persen ->
                     runOnUiThread { aturKemajuan(persen) }
                 }
                 if (!okApk) {
@@ -239,24 +288,30 @@ class DetailAplikasiActivity : AppCompatActivity() {
                 a.namaApkTerakhir = namaApk
                 simpanAplikasi()
                 runOnUiThread {
+                    if (isFinishing || isDestroyed) return@runOnUiThread
                     sedangMengirim = false
                     binding.areaProses.visibility = View.GONE
                     binding.teksStatus.text = getString(R.string.kirim_berhasil, kodeBaru, namaVersi)
                     binding.teksVersi.text = getString(R.string.format_versi, kodeBaru.toString(), namaVersi)
                     binding.tombolKirim.isEnabled = true
                     binding.tombolPasangApk.visibility = View.VISIBLE
+                    tampilkanJenis()
                 }
             } catch (e: GalatToken) {
                 gagal(getString(R.string.token_salah))
             } catch (e: GalatJaringan) {
                 gagal(getString(R.string.tidak_ada_internet))
+            } catch (e: Throwable) {
+                gagal(getString(R.string.unggah_gagal))
             }
         }.start()
     }
 
     private fun gagal(pesan: String) {
+        sedangMengirim = false
+        if (isFinishing || isDestroyed) return
         runOnUiThread {
-            sedangMengirim = false
+            if (isFinishing || isDestroyed) return@runOnUiThread
             binding.areaProses.visibility = View.GONE
             binding.teksStatus.text = pesan
             binding.tombolKirim.isEnabled = true
