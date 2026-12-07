@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/judul_buat_baru"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/label_nama_aplikasi"
+            android:textSize="16sp" />
+        <EditText
+            android:id="@+id/editNama"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="56dp"
+            android:hint="@string/hint_nama_aplikasi"
+            android:inputType="text"
+            android:textSize="18sp" />
+        <Button
+            android:id="@+id/tombolPilihApk"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:minHeight="56dp"
+            android:text="@string/tombol_pilih_apk"
+            android:textSize="18sp"
+            android:contentDescription="@string/cd_pilih_apk" />
+        <TextView
+            android:id="@+id/teksApk"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textSize="16sp" />
+        <Button
+            android:id="@+id/tombolIsiRepo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:minHeight="56dp"
+            android:text="@string/tombol_isi_repo"
+            android:textSize="18sp"
+            android:contentDescription="@string/cd_isi_repo" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/label_repo_file"
+            android:textSize="16sp" />
+        <EditText
+            android:id="@+id/editRepoFile"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="56dp"
+            android:hint="@string/hint_repo_file"
+            android:inputType="text"
+            android:textSize="18sp" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/label_repo_aplikasi"
+            android:textSize="16sp" />
+        <EditText
+            android:id="@+id/editRepoAplikasi"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="56dp"
+            android:hint="@string/hint_repo_aplikasi"
+            android:inputType="text"
+            android:textSize="18sp" />
+        <Button
+            android:id="@+id/tombolBuat"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:minHeight="56dp"
+            android:text="@string/tombol_buat"
+            android:textSize="18sp"
+            android:contentDescription="@string/cd_buat" />
+        <TextView
+            android:id="@+id/teksStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textSize="16sp" />
+        <TextView
+            android:id="@+id/teksTautan"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textSize="16sp" />
+        <Button
+            android:id="@+id/tombolKembali"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:minHeight="56dp"
+            android:text="@string/tombol_kembali"
+            android:textSize="18sp"
+            android:contentDescription="@string/cd_kembali" />
+    </LinearLayout>
+</ScrollView>
