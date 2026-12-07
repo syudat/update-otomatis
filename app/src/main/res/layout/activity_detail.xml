@@ -93,6 +93,12 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:textSize="16sp" />
+            <TextView
+                android:id="@+id/teksJenis"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textSize="16sp" />
             <Button
                 android:id="@+id/tombolPasangApk"
                 android:layout_width="match_parent"
