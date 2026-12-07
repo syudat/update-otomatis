@@ -33,7 +33,10 @@
     <string name="apk_terpilih">APK terpilih: %1$s. Paket: %2$s. Versi: %3$s.</string>
     <string name="apk_terpilih_detail">APK terpilih: %1$s. Versi: %2$s.</string>
     <string name="apk_gagal_dibaca">APK tidak bisa dibaca. Pilih berkas APK yang lain.</string>
-    <string name="pilih_apk_dulu">Pilih APK dulu dengan tombol Lampirkan.</string>
+    <string name="apk_terlalu_besar">APK terlalu besar untuk diunggah (maksimal 50 MB).</string>
+    <string name="jenis_siaran">Jenis: Pesan Broadcast</string>
+    <string name="jenis_pembaruan">Jenis: Pembaruan</string>
+    <string name="siaran_terkirim">Pesan broadcast terkirim.</string>
     <string name="label_repo_file">Repo File (pemilik/nama-repo)</string>
     <string name="hint_repo_file">Contoh: syudat/capcut-file</string>
     <string name="label_repo_aplikasi">Repo Aplikasi (pemilik/nama-repo)</string>
