@@ -39,6 +39,11 @@
             android:exported="false"
             android:label="@string/judul_detail"
             android:screenOrientation="portrait" />
+        <activity
+            android:name=".PasangUpdateActivity"
+            android:exported="false"
+            android:label="@string/judul_pasang_update"
+            android:screenOrientation="portrait" />
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
