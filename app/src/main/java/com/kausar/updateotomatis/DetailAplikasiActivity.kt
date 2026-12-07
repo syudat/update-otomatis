@@ -190,7 +190,7 @@ class DetailAplikasiActivity : AppCompatActivity() {
         if (sedangMengirim) return
         val berkas = apkTerpilih
         val adaApk = berkas != null && berkas.exists()
-        if (adaApk && berkas.length() > 50L * 1024L * 1024L) {
+        if (berkas != null && berkas.exists() && berkas.length() > 50L * 1024L * 1024L) {
             binding.teksStatus.text = getString(R.string.apk_terlalu_besar)
             return
         }
@@ -210,7 +210,7 @@ class DetailAplikasiActivity : AppCompatActivity() {
         a.tombolBatal = binding.editTombolBatal.text.toString().trim().ifEmpty { "Nanti" }
         a.tombolPasang = binding.editTombolPasang.text.toString().trim().ifEmpty { "Perbarui" }
         simpanAplikasi()
-        kirimApk(a, berkas, pesan, token)
+        kirimApk(a, berkas!!, pesan, token)
     }
 
     private fun kirimSiaran(a: AplikasiTerkelola, pesan: String, token: String) {
