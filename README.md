@@ -1,0 +1,50 @@
+Update Otomatis
+
+Aplikasi pengelola pembaruan untuk aplikasi-aplikasi kamu sendiri. Aplikasi ini mengunggah APK dan berkas pembaruan ke GitHub, lalu aplikasi yang dikelola memeriksa pembaruan dari sana. Aplikasi ini HANYA mengunggah berkas ke GitHub. Aplikasi ini TIDAK membongkar APK, TIDAK mengubah isi APK, dan TIDAK menandatangani APK.
+
+Cara memakai
+
+1. Buka aplikasi, masukkan token GitHub kamu sekali di awal. Token tersimpan di SharedPreferences di HP ini, tidak dikirim ke mana pun selain ke api.github.com.
+2. Token yang dipakai: Personal Access Token. Token klasik dengan scope repo bisa membuat repositori dan menulis berkas. Token fine-grained butuh izin Repositories (baca dan tulis) untuk repositori yang dikelola, ditambah izin membuat repositori bila memakai tombol Buat untuk membuat repositori baru.
+3. Menu Buat Baru ada di urutan pertama, menu Manajemen Aplikasi ada di urutan kedua.
+4. Di Buat Baru: tulis nama aplikasi, pilih APK, isi dua repositori, lalu tekan Buat. Aplikasi membuat kedua repositori bila belum ada, lalu mendaftarkan aplikasi itu. Tautan repositori hanya ditampilkan sebagai teks, TIDAK disalin otomatis ke papan klip.
+5. Di Manajemen Aplikasi: ketuk satu aplikasi untuk membuka layarnya. Tampilan seperti WhatsApp: kotak edit pesan server, tombol Lampirkan di sampingnya untuk memilih APK, dan di sebelah kiri kotak edit ada tulisan Memproses beserta kemajuan pengunggahan saat pengiriman berjalan.
+6. Tekan Kirim untuk mengunggah APK dan pesan ke server. Kode versi naik otomatis 1 setiap kali kirim.
+7. Setelah pengiriman berhasil, muncul tombol Pasang APK di HP Ini untuk memasang APK yang baru diunggah dan mengujinya.
+
+Dua repositori
+
+Setiap aplikasi yang dikelola memakai dua repositori sekaligus.
+Repo File berisi berkas pembaruan yang dibaca aplikasi yang dikelola: versi.txt, pesan.txt, dan dialog.txt.
+Repo Aplikasi berisi berkas APK hasil pembaruan.
+
+Format berkas di Repo File
+
+versi.txt, empat baris:
+Baris 1: kode versi, angka bulat, naik 1 setiap pembaruan.
+Baris 2: nama versi, contoh 1.2.
+Baris 3: nama berkas APK, contoh capcut-v1.2.apk.
+Baris 4: interval pemeriksaan pembaruan dalam detik. 0 berarti hanya saat aplikasi dibuka. Contoh 30 berarti setiap 30 detik, 60 berarti setiap 1 menit, 300 berarti setiap 5 menit, 900 berarti setiap 15 menit, 3600 berarti setiap 1 jam, 86400 berarti setiap 1 hari.
+
+pesan.txt berisi pesan server yang ditampilkan ke pengguna.
+
+dialog.txt, tiga baris:
+Baris 1: judul dialog pembaruan.
+Baris 2: teks tombol batal.
+Baris 3: teks tombol instal.
+Bila dialog.txt tidak ada, aplikasi yang dikelola memakai judul Pembaruan Tersedia, tombol batal Nanti, dan tombol instal Perbarui.
+
+Interval update dan dialog
+
+Di layar detail aplikasi ada tombol Atur Interval Update dengan pilihan 30 detik, 1 menit, 5 menit, 15 menit, 1 jam, 1 hari, dan Hanya saat aplikasi dibuka. Ada juga kolom Judul Dialog Pembaruan, Teks Tombol Batal, dan Teks Tombol Instal. Semua pengaturan itu tersimpan per aplikasi dan ikut terkirim saat menekan Kirim. Catatan jujur: interval 30 detik membuat aplikasi memeriksa server sangat sering, jadi kuota dan baterai lebih cepat habis. Pilihan bawaan adalah Hanya saat aplikasi dibuka.
+
+Tanda tangan APK
+
+APK manajer ini dibangun dengan kunci debug tetap di app/debug-tetap.keystore, supaya APK hasil build berikutnya bisa menimpa APK lama tanpa uninstall. Kunci ini sama seperti pola di Game Tukang Servis. Jangan hapus atau ganti berkas itu. Aplikasi ini tidak menandatangani APK lain di dalam aplikasi.
+
+Batas yang perlu diketahui
+
+Tidak ada kompilasi Gradle penuh di mesin ini, jadi proyek ini belum pernah dikompilasi di sini. APK dibangun lewat GitHub Actions dari workflow .github/workflows/bangun-apk.yml. Bila build di GitHub Actions melaporkan galat kompilasi, kirim pesan galatnya untuk diperbaiki.
+Aplikasi ini memakai HttpURLConnection dan org.json, tanpa pustaka jaringan tambahan. Unggahan APK memakai GitHub Contents API, jadi ukuran APK dibatasi sekitar 100 MB oleh GitHub.
+Aplikasi ini hanya mengunggah berkas. Penyisipan kode pembaruan ke dalam APK dan penandatanganan di dalam aplikasi adalah tahap berikutnya dan TIDAK ada di build ini.
+Aplikasi ini murni Kotlin dan Java tanpa kode native, jadi berjalan di arm64-v8a dan armeabi-v7a. Target SDK 35, jadi berjalan di Android 16.
