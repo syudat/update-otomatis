@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="judul_update">Pembaruan Tersedia</string>
+    <string name="info_update_versi">Versi baru: %1$s.</string>
+    <string name="info_update_tidak_ada">Tidak ada pembaruan. Versi kamu sudah yang terbaru.</string>
+    <string name="status_update_tersedia">Pembaruan tersedia. Ketuk tombol Unduh dan Pasang untuk mengunduh.</string>
+    <string name="status_update_memeriksa">Memeriksa pembaruan dari server.</string>
+    <string name="status_update_mengunduh">Mengunduh pembaruan.</string>
+    <string name="status_update_siap">Unduhan selesai. Membuka layar pemasangan.</string>
+    <string name="status_update_gagal">Pembaruan gagal. Periksa koneksi internet lalu coba lagi.</string>
+    <string name="status_update_izin">Izin pemasangan belum aktif. Aktifkan izin pasang aplikasi dari sumber ini, lalu kembali ke aplikasi.</string>
+    <string name="status_update_tidak_tersedia">Tidak ada pembaruan baru, atau pemeriksaan gagal. Periksa koneksi internet.</string>
+    <string name="format_kemajuan">Mengunduh: %1$d persen.</string>
+    <string name="tombol_unduh_pasang">Unduh dan Pasang</string>
+    <string name="dialog_update_judul">Pembaruan Tersedia</string>
+    <string name="dialog_update_perbarui">Perbarui</string>
+    <string name="dialog_update_nanti">Nanti</string>
+    <string name="judul_siaran">Pesan Broadcast</string>
+    <string name="tombol_tutup">Tutup</string>
+    <string name="format_dialog_update">Versi baru %1$s tersedia.\n\n%2$s</string>
+    <string name="tombol_kembali">Kembali</string>
+</resources>
