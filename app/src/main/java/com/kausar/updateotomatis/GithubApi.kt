@@ -62,21 +62,65 @@ object GithubApi {
         }
     }
 
+    fun shaBerkas(pemilik: String, repo: String, jalur: String, token: String): String? {
+        val infoRepo = panggil("GET", "$DASAR/repos/$pemilik/$repo", token, null) ?: return null
+        val cabang = try {
+            JSONObject(infoRepo).optString("default_branch", "")
+        } catch (e: Exception) {
+            ""
+        }
+        if (cabang.isEmpty()) return null
+        val ref = panggil("GET", "$DASAR/repos/$pemilik/$repo/git/refs/heads/$cabang", token, null) ?: return null
+        val commitSha = try {
+            JSONObject(ref).getJSONObject("object").optString("sha", "")
+        } catch (e: Exception) {
+            ""
+        }
+        if (commitSha.isEmpty()) return null
+        val pohon = panggil("GET", "$DASAR/repos/$pemilik/$repo/git/trees/$commitSha?recursive=1", token, null) ?: return null
+        return try {
+            val larik = JSONObject(pohon).optJSONArray("tree") ?: return null
+            for (i in 0 until larik.length()) {
+                val item = larik.getJSONObject(i)
+                if (item.optString("path", "") == jalur && item.optString("type", "") == "blob") {
+                    return item.optString("sha", "")
+                }
+            }
+            null
+        } catch (e: Exception) {
+            null
+        }
+    }
+
     fun tulisBerkas(pemilik: String, repo: String, jalur: String, isi: String, token: String, shaLama: String?, saatKemajuan: ((Int) -> Unit)? = null): Boolean {
         return tulisBerkasBiner(pemilik, repo, jalur, isi.toByteArray(Charsets.UTF_8), token, shaLama, saatKemajuan)
     }
 
     fun tulisBerkasBiner(pemilik: String, repo: String, jalur: String, data: ByteArray, token: String, shaLama: String?, saatKemajuan: ((Int) -> Unit)? = null): Boolean {
         val alamat = "$DASAR/repos/$pemilik/$repo/contents/" + enkodeJalur(jalur)
-        val badan = JSONObject()
-        badan.put("message", "Pembaruan $jalur")
-        badan.put("content", Base64.encodeToString(data, Base64.NO_WRAP))
-        if (!shaLama.isNullOrEmpty()) badan.put("sha", shaLama)
-        val kode = kirimBadan("PUT", alamat, token, badan.toString(), saatKemajuan)
+        val isiBase64 = Base64.encodeToString(data, Base64.NO_WRAP)
+        val kode = tulisSekali(alamat, token, isiBase64, jalur, shaLama, saatKemajuan)
         if (kode == 200 || kode == 201) return true
         if (kode == 401 || kode == 403) throw GalatToken()
         if (kode < 0) throw GalatJaringan()
+        if (kode == 422 && shaLama.isNullOrEmpty()) {
+            val sha = shaBerkas(pemilik, repo, jalur, token)
+            if (!sha.isNullOrEmpty()) {
+                val kodeUlang = tulisSekali(alamat, token, isiBase64, jalur, sha, saatKemajuan)
+                if (kodeUlang == 200 || kodeUlang == 201) return true
+                if (kodeUlang == 401 || kodeUlang == 403) throw GalatToken()
+                if (kodeUlang < 0) throw GalatJaringan()
+            }
+        }
         return false
+    }
+
+    private fun tulisSekali(alamat: String, token: String, isiBase64: String, jalur: String, sha: String?, saatKemajuan: ((Int) -> Unit)?): Int {
+        val badan = JSONObject()
+        badan.put("message", "Pembaruan $jalur")
+        badan.put("content", isiBase64)
+        if (!sha.isNullOrEmpty()) badan.put("sha", sha)
+        return kirimBadan("PUT", alamat, token, badan.toString(), saatKemajuan)
     }
 
     private fun enkodeJalur(jalur: String): String {
