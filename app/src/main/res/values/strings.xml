@@ -84,4 +84,23 @@
     <string name="unggah_gagal">Pengunggahan gagal. Periksa koneksi dan token lalu coba lagi.</string>
     <string name="tombol_pasang_apk">Pasang APK di HP Ini</string>
     <string name="cd_pasang_apk">Pasang APK di HP Ini. Memasang APK yang baru diunggah untuk diuji.</string>
+    <string name="judul_pasang_update">Pasang Update ke Aplikasi</string>
+    <string name="menu_pasang_update">Pasang Update ke Aplikasi</string>
+    <string name="cd_menu_pasang_update">Pasang Update ke Aplikasi. Menambahkan kemampuan pembaruan otomatis ke proyek sumber aplikasi.</string>
+    <string name="info_pasang_update">Pilih ZIP proyek sumber aplikasi (Java, Kotlin, atau Compose). Manajer akan menambahkan folder update, izin, dan cek pembaruan ke proyek itu, lalu memberi kamu ZIP hasil yang siap dibangun. ZIP asli kamu tidak diubah.</string>
+    <string name="tombol_pilih_zip">Pilih ZIP Proyek</string>
+    <string name="cd_pilih_zip">Pilih ZIP Proyek. Memilih berkas ZIP proyek sumber aplikasi dari penyimpanan HP.</string>
+    <string name="zip_belum_dipilih">Belum ada ZIP dipilih.</string>
+    <string name="zip_terpilih">ZIP terpilih: %1$s.</string>
+    <string name="zip_gagal_dibaca">ZIP tidak bisa dibaca. Pilih berkas ZIP yang lain.</string>
+    <string name="pilih_zip_dulu">Pilih ZIP proyek dulu dengan tombol Pilih ZIP Proyek.</string>
+    <string name="tombol_pasang_update">Pasang Update</string>
+    <string name="cd_pasang_update">Pasang Update. Menambahkan kemampuan pembaruan otomatis ke proyek yang dipilih.</string>
+    <string name="status_pasang_siap">Siap. Pilih ZIP proyek lalu ketuk Pasang Update.</string>
+    <string name="pasang_berhasil">Update berhasil dipasang ke proyek.</string>
+    <string name="pasang_gagal">Pemasangan gagal. Lihat log di atas untuk penyebabnya.</string>
+    <string name="hasil_pasang">ZIP hasil: %1$s.</string>
+    <string name="langkah_lanjut_pasang">Langkah lanjut: 1) Bangun ZIP hasil menjadi APK. 2) Buka berkas token di dalam folder update, isi token GitHub dan tautan repositori, lalu jalankan enkripsi-token.py sebelum build (otomatis di GitHub Actions). 3) Pasang APK itu di HP, lalu unggah versi barunya lewat manajer ini.</string>
+    <string name="tombol_bagikan_zip">Bagikan ZIP Hasil</string>
+    <string name="cd_bagikan_zip">Bagikan ZIP Hasil. Mengirim ZIP proyek yang sudah dipasangi update.</string>
 </resources>
