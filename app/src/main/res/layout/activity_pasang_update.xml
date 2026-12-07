@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/gulung"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+        <TextView
+            android:id="@+id/teksJudul"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/judul_pasang_update"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+        <TextView
+            android:id="@+id/teksInfo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/info_pasang_update"
+            android:textSize="16sp" />
+        <Button
+            android:id="@+id/tombolPilihZip"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:minHeight="64dp"
+            android:text="@string/tombol_pilih_zip"
+            android:textSize="20sp"
+            android:contentDescription="@string/cd_pilih_zip" />
+        <TextView
+            android:id="@+id/teksZip"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/zip_belum_dipilih"
+            android:textSize="16sp" />
+        <Button
+            android:id="@+id/tombolPasang"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:minHeight="64dp"
+            android:text="@string/tombol_pasang_update"
+            android:textSize="20sp"
+            android:contentDescription="@string/cd_pasang_update"
+            android:enabled="false" />
+        <TextView
+            android:id="@+id/teksStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/status_pasang_siap"
+            android:textSize="16sp" />
+        <TextView
+            android:id="@+id/teksLog"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textSize="15sp" />
+        <TextView
+            android:id="@+id/teksHasil"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:textSize="16sp" />
+        <Button
+            android:id="@+id/tombolBagikan"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:minHeight="56dp"
+            android:text="@string/tombol_bagikan_zip"
+            android:textSize="18sp"
+            android:contentDescription="@string/cd_bagikan_zip"
+            android:visibility="gone" />
+        <Button
+            android:id="@+id/tombolKembali"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:minHeight="56dp"
+            android:text="@string/tombol_kembali"
+            android:textSize="18sp"
+            android:contentDescription="@string/cd_kembali" />
+    </LinearLayout>
+</ScrollView>
