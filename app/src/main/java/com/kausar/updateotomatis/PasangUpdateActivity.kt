@@ -53,6 +53,10 @@ class PasangUpdateActivity : AppCompatActivity() {
                         }
                     }
                 }
+                if (!tujuan.exists() || tujuan.length() == 0L) {
+                    runOnUiThread { binding.teksStatus.text = getString(R.string.zip_gagal_dibaca) }
+                    return@Thread
+                }
                 zipTerpilih = tujuan
                 runOnUiThread {
                     binding.teksZip.text = getString(R.string.zip_terpilih, namaBerkas)

@@ -46,7 +46,7 @@ object PemasangUpdate {
         val dasarKerja = File(context.cacheDir, "pasang-update")
         val kerja = File(dasarKerja, "proyek")
         try {
-            if (dasarKerja.exists()) dasarKerja.deleteRecursively()
+            if (kerja.exists()) kerja.deleteRecursively()
             kerja.mkdirs()
             langkah("Membongkar ZIP", saatStatus) {
                 bongkarZip(zipSumber, kerja)
