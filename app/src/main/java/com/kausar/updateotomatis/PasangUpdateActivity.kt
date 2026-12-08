@@ -35,6 +35,10 @@ class PasangUpdateActivity : AppCompatActivity() {
         binding.tombolPasang.setOnClickListener { mulaiPasang() }
         binding.tombolBagikan.setOnClickListener { bagikanZip() }
         binding.tombolKembali.setOnClickListener { finish() }
+        val tokenTersimpan = PenyimpananAplikasi.token(this)
+        if (tokenTersimpan.isNotEmpty()) {
+            binding.editToken.setText(tokenTersimpan)
+        }
     }
 
     private fun salinZip(uri: Uri) {
@@ -80,12 +84,40 @@ class PasangUpdateActivity : AppCompatActivity() {
         }
     }
 
+    private fun bentukTautanRepo(masukan: String): String {
+        val bersih = masukan.trim().trimEnd('/')
+        if (bersih.startsWith("http://") || bersih.startsWith("https://")) return bersih
+        var nama = bersih
+        if (nama.startsWith("github.com/")) nama = nama.substring("github.com/".length)
+        if (nama.contains("/")) {
+            val pemilik = nama.substringBefore("/")
+            val sisa = nama.substringAfter("/")
+            if (pemilik.isNotEmpty() && sisa.isNotEmpty() && pemilik != "syudat") {
+                return "https://github.com/" + pemilik + "/" + sisa
+            }
+            nama = sisa
+        }
+        return "https://github.com/syudat/" + nama
+    }
+
     private fun mulaiPasang() {
         val sumber = zipTerpilih
         if (sumber == null || !sumber.exists()) {
             binding.teksStatus.text = getString(R.string.pilih_zip_dulu)
             return
         }
+        val namaRepo = binding.editNamaRepo.text.toString().trim()
+        if (namaRepo.isEmpty()) {
+            binding.teksStatus.text = getString(R.string.isi_nama_repo_dulu)
+            return
+        }
+        val tokenKetik = binding.editToken.text.toString().trim()
+        val token = if (tokenKetik.isNotEmpty()) tokenKetik else PenyimpananAplikasi.token(this)
+        if (token.isEmpty()) {
+            binding.teksStatus.text = getString(R.string.isi_token_dulu)
+            return
+        }
+        val tautanRepo = bentukTautanRepo(namaRepo)
         if (sedangMemproses) return
         sedangMemproses = true
         log.setLength(0)
@@ -96,7 +128,7 @@ class PasangUpdateActivity : AppCompatActivity() {
         binding.teksStatus.text = getString(R.string.status_memproses)
         Thread {
             try {
-                val hasil = PemasangUpdate.pasang(this, sumber) { baris ->
+                val hasil = PemasangUpdate.pasang(this, sumber, token, tautanRepo) { baris ->
                     runOnUiThread { tambahLog(baris) }
                 }
                 runOnUiThread {

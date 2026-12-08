@@ -42,7 +42,7 @@ data class HasilPasang(
 
 object PemasangUpdate {
 
-    fun pasang(context: Context, zipSumber: File, saatStatus: (String) -> Unit): HasilPasang {
+    fun pasang(context: Context, zipSumber: File, token: String, tautanRepo: String, saatStatus: (String) -> Unit): HasilPasang {
         val dasarKerja = File(context.cacheDir, "pasang-update")
         val kerja = File(dasarKerja, "proyek")
         try {
@@ -56,7 +56,7 @@ object PemasangUpdate {
                 deteksiProyek(kerja)
             }
             langkah("Menambahkan folder update", saatStatus) {
-                val catatan = tambahFolderUpdate(context, info)
+                val catatan = tambahFolderUpdate(context, info, token, tautanRepo)
                 val bahasa = if (info.kotlin) "Kotlin" else "Java"
                 val dasar = "paket " + info.paket + ", " + bahasa + if (info.compose) ", Compose" else ""
                 if (catatan != null) dasar + " (" + catatan + ")" else dasar
@@ -278,17 +278,27 @@ object PemasangUpdate {
         return hasil.sortedBy { it.path.length }.first()
     }
 
-    private fun tambahFolderUpdate(context: Context, info: InfoProyek): String? {
+    private fun tambahFolderUpdate(context: Context, info: InfoProyek, token: String, tautanRepo: String): String? {
         val bahasa = if (info.kotlin) "kt" else "java"
         val akhiran = if (info.kotlin) "kt" else "java"
         val jalurPaket = info.paket.replace(".", File.separator)
         val folderUpdate = File(File(info.akarSumber, jalurPaket), "update")
         folderUpdate.mkdirs()
+        val kunci = bacaKunciEnkripsi(context)
+        val tokenTerenkripsi = enkripsiNilai(token, kunci)
+        val tautanTerenkripsi = enkripsiNilai(tautanRepo, kunci)
         val daftar = listOf("MainActivity", "PemeriksaPembaruan", "PemasangPembaruan", "TokenPembaruan", "PembantuPembaruan")
         for (nama in daftar) {
-            val teks = bacaAsetTeks(context, "template/" + bahasa + "/" + nama + "." + akhiran)
-            val ganti = teks.replace("__PAKET__", info.paket)
-            File(folderUpdate, nama + "." + akhiran).writeText(ganti, Charsets.UTF_8)
+            var teks = bacaAsetTeks(context, "template/" + bahasa + "/" + nama + "." + akhiran)
+            teks = teks.replace("__PAKET__", info.paket)
+            if (nama == "TokenPembaruan") {
+                teks = teks.replace("TOKEN_GITHUB = \"\"", "TOKEN_GITHUB = \"" + tokenTerenkripsi + "\"")
+                teks = teks.replace("TAUTAN_REPO = \"https://github.com/syudat/nama-repo\"", "TAUTAN_REPO = \"" + tautanTerenkripsi + "\"")
+                if (!teks.contains("TOKEN_GITHUB = \"" + tokenTerenkripsi + "\"") || !teks.contains("TAUTAN_REPO = \"" + tautanTerenkripsi + "\"")) {
+                    throw GalatPasang("Berkas token tidak berisi placeholder yang diharapkan.")
+                }
+            }
+            File(folderUpdate, nama + "." + akhiran).writeText(teks, Charsets.UTF_8)
         }
         val folderAset = File(info.utama, "assets")
         folderAset.mkdirs()
@@ -327,6 +337,34 @@ object PemasangUpdate {
 
     private fun bacaAsetTeks(context: Context, jalur: String): String {
         return context.assets.open(jalur).use { it.readBytes().toString(Charsets.UTF_8) }
+    }
+
+    private fun enkripsiNilai(nilai: String, kunci: ByteArray): String {
+        val data = nilai.toByteArray(Charsets.UTF_8)
+        val hasil = ByteArray(data.size)
+        for (i in data.indices) {
+            hasil[i] = (data[i].toInt() xor kunci[i % kunci.size].toInt()).toByte()
+        }
+        val digit = "0123456789abcdef"
+        val pembangun = StringBuilder()
+        for (b in hasil) {
+            val v = b.toInt() and 0xFF
+            pembangun.append(digit[v shr 4])
+            pembangun.append(digit[v and 0x0F])
+        }
+        return "X:" + pembangun.toString()
+    }
+
+    private fun bacaKunciEnkripsi(context: Context): ByteArray {
+        return try {
+            val teks = context.assets.open("template/kunci").use {
+                it.readBytes().toString(Charsets.UTF_8).trim()
+            }
+            if (teks.isEmpty()) "KausarUpdate2026".toByteArray(Charsets.UTF_8)
+            else teks.toByteArray(Charsets.UTF_8)
+        } catch (e: Exception) {
+            "KausarUpdate2026".toByteArray(Charsets.UTF_8)
+        }
     }
 
     private fun gabungStrings(context: Context, info: InfoProyek) {
