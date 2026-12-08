@@ -38,6 +38,36 @@
             android:layout_marginTop="8dp"
             android:text="@string/zip_belum_dipilih"
             android:textSize="16sp" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/label_nama_repo_update"
+            android:textSize="16sp"
+            android:labelFor="@id/editNamaRepo" />
+        <EditText
+            android:id="@+id/editNamaRepo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="56dp"
+            android:hint="@string/hint_nama_repo_update"
+            android:inputType="text"
+            android:textSize="18sp" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/label_token_pasang"
+            android:textSize="16sp"
+            android:labelFor="@id/editToken" />
+        <EditText
+            android:id="@+id/editToken"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="56dp"
+            android:hint="@string/hint_token_pasang"
+            android:inputType="textPassword"
+            android:textSize="18sp" />
         <Button
             android:id="@+id/tombolPasang"
             android:layout_width="match_parent"
