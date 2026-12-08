@@ -87,7 +87,7 @@
     <string name="judul_pasang_update">Pasang Update ke Aplikasi</string>
     <string name="menu_pasang_update">Pasang Update ke Aplikasi</string>
     <string name="cd_menu_pasang_update">Pasang Update ke Aplikasi. Menambahkan kemampuan pembaruan otomatis ke proyek sumber aplikasi.</string>
-    <string name="info_pasang_update">Pilih ZIP proyek sumber aplikasi (Java, Kotlin, atau Compose), isi nama repository update dan token GitHub, lalu ketuk Pasang Update. Manajer akan menambahkan folder update, izin, dan cek pembaruan ke proyek itu, lalu memberi kamu ZIP hasil yang siap dibangun. Token dan tautan repository langsung terisi dan terenkripsi di dalam kode update, jadi tidak perlu lagi mengisi token secara manual. ZIP asli kamu tidak diubah.</string>
+    <string name="info_pasang_update">Pilih ZIP proyek sumber aplikasi (Java, Kotlin, atau Compose), isi nama repository update dan token GitHub, lalu ketuk Pasang Update. Manajer akan menambahkan folder update, izin, dan cek pembaruan ke proyek itu, lalu memberi kamu ZIP hasil yang siap dibangun. Token dan tautan repository langsung terisi dan terenkripsi di dalam kode update, jadi tidak perlu lagi mengisi token secara manual. Setelah pemasangan berhasil, manajer otomatis membuat repository di GitHub bila belum ada, dan mendaftarkan aplikasi ke daftar Manajemen Aplikasi, jadi aplikasi itu langsung muncul di menu Manajemen Aplikasi. ZIP asli kamu tidak diubah.</string>
     <string name="tombol_pilih_zip">Pilih ZIP Proyek</string>
     <string name="cd_pilih_zip">Pilih ZIP Proyek. Memilih berkas ZIP proyek sumber aplikasi dari penyimpanan HP.</string>
     <string name="zip_belum_dipilih">Belum ada ZIP dipilih.</string>
@@ -107,6 +107,16 @@
     <string name="pasang_gagal">Pemasangan gagal. Lihat log di atas untuk penyebabnya.</string>
     <string name="hasil_pasang">ZIP hasil: %1$s.</string>
     <string name="langkah_lanjut_pasang">Langkah lanjut: 1) Bangun ZIP hasil menjadi APK. Token dan tautan repository sudah terisi dan terenkripsi di dalam folder update, jadi tidak perlu lagi mengisi token secara manual. 2) Pasang APK itu di HP, lalu unggah versi barunya lewat manajer ini.</string>
+    <string name="repo_sudah_ada">Repository sudah ada: %1$s.</string>
+    <string name="repo_berhasil_dibuat">Repository berhasil dibuat: %1$s.</string>
+    <string name="repo_gagal_dibuat_pasang">Repository gagal dibuat: %1$s. Periksa token dan jaringan, lalu buat repository secara manual di GitHub.</string>
+    <string name="repo_tidak_bisa_diperiksa">Repository tidak bisa diperiksa: %1$s. Aplikasi tetap didaftarkan.</string>
+    <string name="repo_gagal_token">Token tidak valid atau tidak punya izin. Repository tidak dibuat. Periksa token GitHub kamu.</string>
+    <string name="repo_gagal_jaringan">Tidak ada jaringan. Repository tidak dibuat. Coba lagi saat jaringan sudah ada.</string>
+    <string name="repo_nama_kosong">Nama repository kosong, repository tidak dibuat.</string>
+    <string name="daftar_masuk">Aplikasi %1$s masuk ke daftar Manajemen Aplikasi.</string>
+    <string name="daftar_sudah_ada">Aplikasi %1$s sudah ada di daftar Manajemen Aplikasi, datanya diperbarui.</string>
+    <string name="hasil_masuk_daftar">Aplikasi sudah masuk ke daftar Manajemen Aplikasi dengan repository %1$s.</string>
     <string name="tombol_bagikan_zip">Bagikan ZIP Hasil</string>
     <string name="cd_bagikan_zip">Bagikan ZIP Hasil. Mengirim ZIP proyek yang sudah dipasangi update.</string>
 </resources>
