@@ -100,6 +100,61 @@ class PasangUpdateActivity : AppCompatActivity() {
         return "https://github.com/syudat/" + nama
     }
 
+    private fun uraikanTautanRepo(tautan: String): Pair<String, String> {
+        var sisa = tautan.trim().trimEnd('/')
+        if (sisa.startsWith("https://github.com/")) sisa = sisa.substring("https://github.com/".length)
+        else if (sisa.startsWith("http://github.com/")) sisa = sisa.substring("http://github.com/".length)
+        else if (sisa.startsWith("github.com/")) sisa = sisa.substring("github.com/".length)
+        val bagian = sisa.split("/").filter { it.isNotEmpty() }
+        if (bagian.size >= 2) return Pair(bagian[0], bagian[1])
+        if (bagian.size == 1) return Pair("syudat", bagian[0])
+        return Pair("syudat", "")
+    }
+
+    private fun siapkanRepoDanDaftar(token: String, tautanRepo: String, paket: String?, catat: (String) -> Unit): String? {
+        val (pemilik, namaRepo) = uraikanTautanRepo(tautanRepo)
+        if (namaRepo.isEmpty()) {
+            catat(getString(R.string.repo_nama_kosong))
+            return null
+        }
+        val repoGabung = pemilik + "/" + namaRepo
+        try {
+            val ada = GithubApi.repoAda(pemilik, namaRepo, token)
+            if (ada == true) {
+                catat(getString(R.string.repo_sudah_ada, repoGabung))
+            } else if (ada == false) {
+                val dibuat = GithubApi.buatRepo(namaRepo, token)
+                if (dibuat) {
+                    catat(getString(R.string.repo_berhasil_dibuat, repoGabung))
+                } else {
+                    catat(getString(R.string.repo_gagal_dibuat_pasang, repoGabung))
+                }
+            } else {
+                catat(getString(R.string.repo_tidak_bisa_diperiksa, repoGabung))
+            }
+        } catch (e: GalatToken) {
+            catat(getString(R.string.repo_gagal_token))
+        } catch (e: GalatJaringan) {
+            catat(getString(R.string.repo_gagal_jaringan))
+        } catch (e: Throwable) {
+            catat(getString(R.string.repo_gagal_dibuat_pasang, repoGabung))
+        }
+        val daftar = PenyimpananAplikasi.muatDaftar(this)
+        val paketAplikasi = paket ?: ""
+        val sudahAda = daftar.find { it.repoFile == repoGabung }
+        if (sudahAda != null) {
+            sudahAda.nama = namaRepo
+            sudahAda.paket = paketAplikasi
+            PenyimpananAplikasi.simpanDaftar(this, daftar)
+            catat(getString(R.string.daftar_sudah_ada, namaRepo))
+        } else {
+            daftar.add(AplikasiTerkelola(namaRepo, paketAplikasi, repoGabung, repoGabung))
+            PenyimpananAplikasi.simpanDaftar(this, daftar)
+            catat(getString(R.string.daftar_masuk, namaRepo))
+        }
+        return repoGabung
+    }
+
     private fun mulaiPasang() {
         val sumber = zipTerpilih
         if (sumber == null || !sumber.exists()) {
@@ -131,6 +186,12 @@ class PasangUpdateActivity : AppCompatActivity() {
                 val hasil = PemasangUpdate.pasang(this, sumber, token, tautanRepo) { baris ->
                     runOnUiThread { tambahLog(baris) }
                 }
+                var repoGabung: String? = null
+                if (hasil.berhasil && hasil.berkasHasil != null) {
+                    repoGabung = siapkanRepoDanDaftar(token, tautanRepo, hasil.namaPaket) { baris ->
+                        runOnUiThread { tambahLog(baris) }
+                    }
+                }
                 runOnUiThread {
                     sedangMemproses = false
                     binding.tombolPasang.isEnabled = true
@@ -138,7 +199,8 @@ class PasangUpdateActivity : AppCompatActivity() {
                         zipHasil = hasil.berkasHasil
                         binding.teksStatus.text = getString(R.string.pasang_berhasil)
                         val manual = if (hasil.pesanManual != null) "\n\n" + hasil.pesanManual else ""
-                        binding.teksHasil.text = getString(R.string.hasil_pasang, hasil.berkasHasil.name) + manual + "\n\n" + getString(R.string.langkah_lanjut_pasang)
+                        val masukDaftar = if (repoGabung != null) "\n\n" + getString(R.string.hasil_masuk_daftar, repoGabung) else ""
+                        binding.teksHasil.text = getString(R.string.hasil_pasang, hasil.berkasHasil.name) + manual + masukDaftar + "\n\n" + getString(R.string.langkah_lanjut_pasang)
                         binding.tombolBagikan.visibility = View.VISIBLE
                     } else {
                         binding.teksStatus.text = getString(R.string.pasang_gagal)
